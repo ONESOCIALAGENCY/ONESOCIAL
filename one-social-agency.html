@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONE Social Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pg:#edefc0;--cream:#faf8f0;--sage:#8a9060;--sage-l:#b8be8a;--sage-p:#d4d8a8;
+  --red:#7a1515;--red-b:#9b1c1c;--red-l:#c0392b;
+  --blk:#1a1a14;--ch:#2a2a1e;
+  --mut:rgba(26,26,20,0.5);--bdr:rgba(107,112,72,0.22);--bdrl:rgba(107,112,72,0.14);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--pg);color:var(--blk);overflow-x:hidden;cursor:none}
+#cur{position:fixed;width:10px;height:10px;background:var(--sage);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s,background .2s}
+#cur-r{position:fixed;width:32px;height:32px;border:1.5px solid rgba(107,112,72,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+nav.sc{background:rgba(237,239,192,.94);backdrop-filter:blur(16px);padding:1rem 3rem;border-bottom:1px solid var(--bdr)}
+.logo{display:flex;flex-direction:column;text-decoration:none}
+.logo-one{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.05em;color:var(--sage);line-height:1}
+.logo-social{font-family:'Bebas Neue',sans-serif;font-size:.8rem;letter-spacing:.25em;color:var(--sage);opacity:.7;line-height:1;margin-top:-3px}
+nav:not(.sc) .logo-one{color:#fff}
+nav:not(.sc) .logo-social{color:var(--sage-p)}
+.nv{display:flex;gap:2rem;list-style:none;align-items:center}
+.nv a{color:var(--blk);text-decoration:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;transition:opacity .2s}
+nav:not(.sc) .nv a{color:#fff}
+.nv a:hover{opacity:1}
+.nc{background:var(--red)!important;color:#fff!important;opacity:1!important;padding:.55rem 1.4rem;transition:background .2s!important}
+.nc:hover{background:var(--red-l)!important}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3rem 5rem}
+.hvw{position:absolute;inset:0;z-index:0}
+.hvw video{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.75)}
+.hvw::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,26,20,.25) 0%,rgba(26,26,20,.1) 40%,rgba(26,26,20,.7) 100%)}
+.hfb{position:absolute;inset:0;background:linear-gradient(135deg,#0d1a08 0%,#1c2a10 35%,#0d0d0b 65%,#1a0a0a 100%)}
+
+/* CHROME BLOBS HERO */
+.cb{position:absolute;pointer-events:none;z-index:1;filter:drop-shadow(0 8px 32px rgba(180,180,180,.15))}
+.cb1{top:-8%;right:-6%;width:min(42vw,520px);animation:cf1 9s ease-in-out infinite alternate;opacity:.6}
+.cb2{bottom:3%;left:-4%;width:min(30vw,360px);animation:cf2 11s ease-in-out infinite alternate;opacity:.5}
+@keyframes cf1{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-22px) rotate(4deg)}}
+@keyframes cf2{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(18px) rotate(-3deg)}}
+
+.hey{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(200,210,158,.85);margin-bottom:1.2rem;opacity:0;animation:su .7s .4s forwards;position:relative;z-index:3}
+.ht{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,11vw,13rem);line-height:.88;color:#fff;position:relative;z-index:3;opacity:0;animation:su .8s .6s forwards}
+.ht .acc{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:var(--sage-p);font-size:.78em}
+.hb{display:flex;align-items:flex-end;justify-content:space-between;margin-top:2.5rem;position:relative;z-index:3;opacity:0;animation:su .8s .9s forwards}
+.hs{font-size:.88rem;color:rgba(255,255,255,.7);line-height:1.7;max-width:38ch}
+.hs strong{color:#fff}
+.ha{display:flex;gap:1rem;align-items:center}
+.br{background:var(--red);color:#fff;text-decoration:none;padding:.9rem 2.2rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500;transition:background .2s,transform .2s;border:none;cursor:none;font-family:'DM Sans',sans-serif;display:inline-block}
+.br:hover{background:var(--red-l);transform:translateY(-2px)}
+.bgo{color:#fff;text-decoration:none;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500;border-bottom:1px solid rgba(200,210,158,.55);padding-bottom:2px;transition:color .2s,border-color .2s;cursor:none}
+.bgo:hover{color:var(--sage-p);border-color:var(--sage-p)}
+.hlc{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);text-align:right;line-height:2}
+.hlc strong{color:var(--sage-p);display:block;font-weight:400}
+.si{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:su 1s 1.2s forwards}
+.si span{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.sla{width:1px;height:40px;background:linear-gradient(to bottom,rgba(200,210,158,.6),transparent);animation:sp 2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* MARQUEE */
+.mw{overflow:hidden;background:var(--red);padding:.9rem 0;border-top:1px solid rgba(100,10,10,.3);border-bottom:1px solid rgba(100,10,10,.3)}
+.mi{display:flex;white-space:nowrap;animation:mq 18s linear infinite}
+.mx{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.2em;color:#fff;padding:0 2rem;flex-shrink:0}
+.ms{color:var(--sage-p);padding:0 .5rem}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:6rem 3rem}
+.sl{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sage);margin-bottom:1rem;display:flex;align-items:center;gap:.75rem}
+.sl::before{content:'';width:20px;height:1px;background:var(--red-l)}
+.st{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,6vw,6.5rem);line-height:.9;letter-spacing:.03em;color:var(--blk)}
+.st .i{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:var(--sage)}
+.st .r{color:var(--red)}
+
+/* ABOUT */
+.about{background:var(--cream);position:relative;overflow:hidden}
+.about::before{content:'ABOUT';position:absolute;right:-.05em;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(8rem,18vw,22rem);color:rgba(107,112,72,.055);pointer-events:none;line-height:1}
+.ca{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(18vw,200px);opacity:.18;pointer-events:none;z-index:0}
+.ag{display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:start;position:relative;z-index:1}
+.ab{font-size:.88rem;color:var(--mut);line-height:1.9;margin-top:2.5rem}
+.ab p+p{margin-top:1rem}
+.ab strong{color:var(--blk);font-weight:500}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:1rem}
+.sb{background:var(--pg);padding:2.2rem 1.8rem;border:1px solid var(--bdrl);transition:border-color .3s,background .3s}
+.sb:hover{border-color:var(--sage);background:#fff}
+.sb:first-child{background:var(--red);border-color:var(--red)}
+.sb:first-child .sbn{color:#fff}
+.sb:first-child .sbl{color:rgba(255,255,255,.55)}
+.sbn{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--blk);line-height:1}
+.sbl{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:.4rem}
+
+/* ITALIC BAND */
+.ib{overflow:hidden;padding:2.5rem 0;background:var(--pg);border-top:1px solid var(--bdrl);border-bottom:1px solid var(--bdrl)}
+.ibi{display:flex;white-space:nowrap;animation:mq2 28s linear infinite}
+.ibx{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(2rem,4vw,4rem);font-weight:400;color:rgba(107,112,72,.15);padding:0 3rem;flex-shrink:0}
+.ibx.lit{color:rgba(122,21,21,.22)}
+@keyframes mq2{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SERVICES */
+.services{background:var(--pg)}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3.5rem;padding-bottom:2rem;border-bottom:1px solid var(--bdr)}
+.sg2{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.sv{background:var(--cream);padding:3rem 2.5rem;border:1px solid var(--bdrl);position:relative;overflow:hidden;transition:border-color .3s,background .3s}
+.sv::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--sage));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.sv:hover{border-color:var(--sage);background:#fff}
+.sv:hover::before{transform:scaleX(1)}
+.sv-ch{position:absolute;right:-18px;top:-18px;width:90px;opacity:.1;pointer-events:none;transition:opacity .3s}
+.sv:hover .sv-ch{opacity:.2}
+.svn{font-family:'Bebas Neue',sans-serif;font-size:5rem;line-height:1;color:rgba(107,112,72,.08);margin-bottom:1.5rem}
+.svb{display:inline-block;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);border:1px solid var(--bdr);padding:.28rem .8rem;margin-bottom:1.2rem}
+.svt{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:.03em;color:var(--blk);line-height:1;margin-bottom:.4rem}
+.svti{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:1.4rem;color:var(--sage);display:block;margin-bottom:1.5rem}
+.svd{font-size:.8rem;color:var(--mut);line-height:1.8;margin-bottom:2rem}
+.svd strong{color:var(--blk)}
+.svl{list-style:none;margin-bottom:2.5rem}
+.svl li{font-size:.76rem;color:var(--mut);padding:.5rem 0;border-bottom:1px solid var(--bdrl);display:flex;align-items:flex-start;gap:.7rem}
+.svl li::before{content:'';width:5px;height:5px;background:var(--red-l);border-radius:50%;margin-top:.38rem;flex-shrink:0}
+.scl{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:gap .25s,color .2s;cursor:none}
+.scl:hover{gap:1rem;color:var(--red)}
+.scl::after{content:'→'}
+
+/* AUDIENCE */
+.aud{background:var(--red);position:relative;overflow:hidden}
+.aud::before{content:'WHO';position:absolute;right:-.05em;bottom:-.1em;font-family:'Bebas Neue',sans-serif;font-size:clamp(10rem,22vw,28rem);color:rgba(0,0,0,.12);pointer-events:none}
+.ach{position:absolute;left:-60px;top:50%;transform:translateY(-50%);width:min(20vw,240px);opacity:.15;pointer-events:none}
+.audg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:3rem;position:relative;z-index:1}
+.audc{background:rgba(250,248,240,.08);padding:2.5rem 2rem;border:1px solid rgba(255,255,255,.1);transition:background .3s}
+.audc:hover{background:rgba(250,248,240,.15)}
+.audn{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:rgba(255,255,255,.15);line-height:1;margin-bottom:1rem}
+.audt{font-size:.85rem;font-weight:500;color:#fff;margin-bottom:.5rem;letter-spacing:.04em}
+.audd{font-size:.76rem;color:rgba(255,255,255,.6);line-height:1.7}
+
+/* STATEMENT */
+.stmt{background:var(--ch);padding:5rem 3rem;text-align:center;position:relative;overflow:hidden}
+.scl1{position:absolute;left:-50px;top:50%;transform:translateY(-50%);width:min(22vw,280px);opacity:.22;pointer-events:none}
+.scr1{position:absolute;right:-50px;top:50%;transform:translateY(-50%) scaleX(-1);width:min(22vw,280px);opacity:.22;pointer-events:none}
+.stmtt{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,9rem);line-height:.9;letter-spacing:.03em;color:#fff;position:relative;z-index:1}
+.stmtt .i{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:.72em;color:var(--sage-p)}
+
+/* PROCESS */
+.proc{background:var(--cream)}
+.ps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;border:1px solid var(--bdrl)}
+.psi{padding:2.5rem 2rem;border-right:1px solid var(--bdrl);position:relative;transition:background .3s}
+.psi:last-child{border-right:none}
+.psi:hover{background:var(--pg)}
+.psl{position:absolute;top:0;left:0;width:0;height:2px;background:var(--red-l);transition:width .6s ease}
+.psi:hover .psl{width:100%}
+.psn{font-family:'Bebas Neue',sans-serif;font-size:4rem;line-height:1;color:rgba(107,112,72,.1);margin-bottom:1rem}
+.pst2{font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--blk);margin-bottom:.75rem}
+.psd{font-size:.76rem;color:var(--mut);line-height:1.7}
+
+/* WORK */
+.work{background:var(--pg)}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:3rem}
+.wc{background:var(--cream);padding:3rem;border:1px solid var(--bdrl);position:relative;overflow:hidden;transition:border-color .3s,background .3s}
+.wc:hover{border-color:var(--sage);background:#fff}
+.wc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--sage));transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.wc:hover::after{transform:scaleX(1)}
+.wt{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem}
+.wt::before{content:'';width:16px;height:1px;background:var(--red)}
+.wn{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.03em;color:var(--blk);margin-bottom:1rem;line-height:1}
+.wb{font-size:.8rem;color:var(--mut);line-height:1.8;margin-bottom:2rem}
+.wr{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--sage);line-height:1}
+.wrl{font-size:.65rem;color:var(--mut);letter-spacing:.1em;text-transform:uppercase;margin-top:.3rem}
+
+/* FORM */
+.intake{background:var(--cream)}
+.ing{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;margin-top:3rem;align-items:start}
+.ini{font-size:.88rem;color:var(--mut);line-height:1.8;margin-top:1.5rem}
+.pl{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--bdrl)}
+.pi{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem}
+.pd{width:6px;height:6px;background:var(--red-l);border-radius:50%;margin-top:.45rem;flex-shrink:0}
+.pt{font-size:.8rem;color:var(--mut);line-height:1.6}
+.cd{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--bdrl)}
+.cd p{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:.75rem}
+.cd a{color:var(--sage);text-decoration:none;font-size:.82rem;display:block;line-height:2;transition:color .2s}
+.cd a:hover{color:var(--red)}
+.fb{background:var(--pg);padding:3rem;border:1px solid var(--bdrl)}
+.fbt{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--sage);margin-bottom:2rem}
+.fg{margin-bottom:1.6rem}
+.lbl{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:.5rem}
+.fi,.fse,.fta{width:100%;background:transparent;border:none;border-bottom:1px solid var(--bdr);color:var(--blk);font-family:'DM Sans',sans-serif;font-size:.88rem;padding:.6rem 0;outline:none;transition:border-color .25s;cursor:none;appearance:none;-webkit-appearance:none}
+.fi:focus,.fse:focus,.fta:focus{border-color:var(--sage)}
+.fi::placeholder,.fta::placeholder{color:rgba(26,26,20,.25)}
+.fse option{background:var(--cream);color:var(--blk)}
+.fta{resize:none;height:80px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.fsub{width:100%;background:var(--red);color:#fff;border:none;padding:1.1rem;font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;cursor:none;transition:background .2s,transform .15s;margin-top:.5rem}
+.fsub:hover{background:var(--red-l);transform:translateY(-2px)}
+.fnote{font-size:.65rem;color:var(--mut);text-align:center;margin-top:1rem}
+.succ{display:none;text-align:center;padding:3rem 2rem}
+.succ.show{display:block}
+.succ h3{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--blk);margin-bottom:.5rem}
+.succ p{font-size:.82rem;color:var(--mut)}
+
+/* FOOTER */
+footer{background:var(--ch);padding:4rem 3rem;border-top:1px solid rgba(200,200,200,.08);display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3rem}
+.flo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.12em;color:var(--sage-p)}
+.flo small{font-size:.55em;letter-spacing:.25em;display:block;color:rgba(200,210,158,.5);margin-top:-4px}
+.ftag{font-size:.78rem;color:rgba(255,255,255,.35);margin-top:.75rem;line-height:1.7}
+.fli{list-style:none}
+.fli li+li{margin-top:.75rem}
+.fli a{font-size:.78rem;color:rgba(255,255,255,.38);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+.fli a:hover{color:var(--sage-p)}
+.fco{font-size:.78rem;color:rgba(255,255,255,.38);line-height:2.2}
+.fco a{color:var(--sage-p);text-decoration:none;transition:color .2s}
+.fco a:hover{color:#fff}
+.fbot{background:var(--ch);padding:1.5rem 3rem;border-top:1px solid rgba(200,200,200,.07);display:flex;justify-content:space-between;align-items:center}
+.fbot p{font-size:.62rem;color:rgba(255,255,255,.28);letter-spacing:.1em;text-transform:uppercase}
+.floc{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.28)}
+.floc span{color:var(--red-l);margin:0 .4rem}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@keyframes su{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+/* GHOST LINK BUTTON */
+.bgl{color:var(--sage);text-decoration:none;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--bdr);padding-bottom:2px;transition:color .2s,border-color .2s;cursor:none}
+.bgl:hover{color:var(--red);border-color:var(--red)}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<nav id="nav">
+  <a href="#" class="logo">
+    <span class="logo-one">ONE</span>
+    <span class="logo-social">SOCIAL</span>
+  </a>
+  <ul class="nv">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#enquire" class="nc">Work With Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hvw" id="hvw">
+    <video id="hvid" autoplay muted loop playsinline>
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-city-at-night-11-large.mp4" type="video/mp4">
+      <source src="https://cdn.coverr.co/videos/coverr-dubai-skyline-at-night-3634/1080p.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hfb" id="hfb"></div>
+
+  <!-- Chrome blob top right -->
+  <svg class="cb cb1" viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="g1" cx="38%" cy="32%" r="62%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset="25%" stop-color="#e0e0e0" stop-opacity=".8"/>
+        <stop offset="55%" stop-color="#909090" stop-opacity=".6"/>
+        <stop offset="85%" stop-color="#404040" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#101010" stop-opacity=".2"/>
+      </radialGradient>
+      <radialGradient id="g1h" cx="68%" cy="65%" r="35%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <path d="M220,40 C320,40 400,110 400,220 C400,330 330,400 220,400 C110,400 40,330 40,220 C40,110 110,40 220,40Z" fill="url(#g1)"/>
+    <path d="M220,40 C320,40 400,110 400,220 C400,330 330,400 220,400 C110,400 40,330 40,220 C40,110 110,40 220,40Z" fill="url(#g1h)"/>
+    <path d="M140,90 Q200,72 265,98" stroke="#fff" stroke-width="2" fill="none" opacity=".45"/>
+    <ellipse cx="175" cy="115" rx="38" ry="14" fill="#fff" opacity=".15" transform="rotate(-30,175,115)"/>
+    <path d="M90,180 Q110,155 145,162" stroke="#fff" stroke-width="1.2" fill="none" opacity=".25"/>
+  </svg>
+
+  <!-- Chrome blob bottom left - wavy shape -->
+  <svg class="cb cb2" viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="g2" cx="32%" cy="28%" r="68%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".9"/>
+        <stop offset="30%" stop-color="#d0d0d0" stop-opacity=".75"/>
+        <stop offset="65%" stop-color="#787878" stop-opacity=".5"/>
+        <stop offset="100%" stop-color="#282828" stop-opacity=".25"/>
+      </radialGradient>
+    </defs>
+    <path d="M30,130 C30,55 90,15 190,15 C290,15 360,60 360,130 C360,210 295,245 190,245 C85,245 30,210 30,130Z" fill="url(#g2)"/>
+    <ellipse cx="155" cy="70" rx="42" ry="16" fill="#fff" opacity=".2" transform="rotate(-22,155,70)"/>
+    <path d="M75,100 Q140,78 205,95" stroke="#fff" stroke-width="1.8" fill="none" opacity=".3"/>
+    <path d="M100,165 Q160,148 220,160" stroke="#fff" stroke-width="1" fill="none" opacity=".15"/>
+  </svg>
+
+  <p class="hey">Dubai · Sydney · London · Beyond — Est. 2019</p>
+  <h1 class="ht">SOCIAL<br>MEDIA<br>DONE <span class="acc">right.</span></h1>
+  <div class="hb">
+    <p class="hs">We solve the three questions every brand gets stuck on — <strong>what to post, when to post, and how to post.</strong> Premium strategy, management, and branding worldwide.</p>
+    <div class="ha">
+      <a href="#enquire" class="br">Start the Conversation</a>
+      <a href="#services" class="bgo">Our Services</a>
+    </div>
+    <div class="hlc"><strong>DXB · SYD · LDN</strong>Remote worldwide</div>
+  </div>
+  <div class="si">
+    <div class="sla"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- RED MARQUEE -->
+<div class="mw">
+  <div class="mi">
+    <span class="mx">Strategy & Consulting</span><span class="mx ms">✦</span><span class="mx">Social Media Management</span><span class="mx ms">✦</span><span class="mx">Brand & Marketing</span><span class="mx ms">✦</span><span class="mx">Personal Branding</span><span class="mx ms">✦</span><span class="mx">Web Design</span><span class="mx ms">✦</span><span class="mx">Content Direction</span><span class="mx ms">✦</span><span class="mx">Remote Worldwide</span><span class="mx ms">✦</span><span class="mx">Strategy & Consulting</span><span class="mx ms">✦</span><span class="mx">Social Media Management</span><span class="mx ms">✦</span><span class="mx">Brand & Marketing</span><span class="mx ms">✦</span><span class="mx">Personal Branding</span><span class="mx ms">✦</span><span class="mx">Web Design</span><span class="mx ms">✦</span><span class="mx">Content Direction</span><span class="mx ms">✦</span><span class="mx">Remote Worldwide</span><span class="mx ms">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about rv" id="about">
+  <svg class="ca" viewBox="0 0 180 380" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="ga" cx="38%" cy="28%" r="65%"><stop offset="0%" stop-color="#c0c0c0"/><stop offset="55%" stop-color="#686868"/><stop offset="100%" stop-color="#1a1a1a"/></radialGradient></defs>
+    <path d="M90,15 C150,15 165,80 165,190 C165,300 150,365 90,365 C30,365 15,300 15,190 C15,80 30,15 90,15Z" fill="url(#ga)"/>
+    <ellipse cx="68" cy="68" rx="32" ry="13" fill="#fff" opacity=".22" transform="rotate(-22,68,68)"/>
+    <path d="M45,120 Q88,102 132,118" stroke="#fff" stroke-width="1.5" fill="none" opacity=".18"/>
+  </svg>
+  <div class="ag">
+    <div>
+      <div class="sl">About ONE Social</div>
+      <h2 class="st">WHERE <span class="i">strategy</span><br>MEETS <span class="r">SOUL</span></h2>
+      <div class="ab">
+        <p>Founded in Sydney in 2019, relaunched in Dubai in 2023. Built on one belief: most brands don't have a content problem — they have a <strong>strategy problem.</strong></p>
+        <p>We work with founders, personal brands, and businesses across the UAE, Australia, the UK, and beyond — delivering the clarity and execution that makes social media an asset, not a stress.</p>
+        <p>Whether it's strategy, full management, or a complete brand identity — we do it properly, and we do it with edge.</p>
+      </div>
+    </div>
+    <div class="sg rv d2">
+      <div class="sb"><div class="sbn">Est.<br>2019</div><div class="sbl">Founded in Sydney</div></div>
+      <div class="sb"><div class="sbn">3+</div><div class="sbl">Continents served</div></div>
+      <div class="sb"><div class="sbn">300+</div><div class="sbl">Successful projects</div></div>
+      <div class="sb"><div class="sbn">100K+</div><div class="sbl">Followers built for clients</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ITALIC SCROLL BAND -->
+<div class="ib">
+  <div class="ibi">
+    <span class="ibx">what to post</span><span class="ibx lit">✦</span><span class="ibx">when to post</span><span class="ibx lit">✦</span><span class="ibx">how to post</span><span class="ibx lit">✦</span><span class="ibx">what to post</span><span class="ibx lit">✦</span><span class="ibx">when to post</span><span class="ibx lit">✦</span><span class="ibx">how to post</span><span class="ibx lit">✦</span><span class="ibx">what to post</span><span class="ibx lit">✦</span><span class="ibx">when to post</span><span class="ibx lit">✦</span><span class="ibx">how to post</span><span class="ibx lit">✦</span><span class="ibx">what to post</span><span class="ibx lit">✦</span><span class="ibx">when to post</span><span class="ibx lit">✦</span><span class="ibx">how to post</span><span class="ibx lit">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sh rv">
+    <div>
+      <div class="sl">What we offer</div>
+      <h2 class="st">THREE WAYS TO<br><span class="i">work with us</span></h2>
+    </div>
+    <a href="#enquire" class="bgl">Find your fit →</a>
+  </div>
+  <div class="sg2">
+
+    <div class="sv rv">
+      <svg class="sv-ch" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sc1" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#c0c0c0"/><stop offset="100%" stop-color="#282828"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#sc1)"/><ellipse cx="36" cy="32" rx="18" ry="8" fill="#fff" opacity=".25" transform="rotate(-28,36,32)"/></svg>
+      <div class="svn">01</div>
+      <div class="svb">Remote · In-Person UAE</div>
+      <div class="svt">STRATEGY &</div>
+      <span class="svti">Consulting</span>
+      <p class="svd">Most people know they need to be online. The block? They don't know <strong>what to post, when to post, or how to post.</strong> That's exactly what this service solves — giving you clarity, structure, and confidence.</p>
+      <ul class="svl">
+        <li>Content pillars & brand positioning</li>
+        <li>Platform strategy & posting cadence</li>
+        <li>Content formats & visual direction</li>
+        <li>Caption frameworks & CTA strategy</li>
+        <li>Ongoing consulting via calls & WhatsApp</li>
+        <li>Ideal for UAE professionals, fitness, real estate, doctors & remote clients worldwide</li>
+      </ul>
+      <a href="#enquire" class="scl">Enquire now</a>
+    </div>
+
+    <div class="sv rv d1">
+      <svg class="sv-ch" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sc2" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#c0c0c0"/><stop offset="100%" stop-color="#282828"/></radialGradient></defs><path d="M50,4 C78,4 96,24 96,50 C96,76 78,96 50,96 C22,96 4,76 4,50 C4,24 22,4 50,4Z" fill="url(#sc2)"/><ellipse cx="36" cy="28" rx="16" ry="7" fill="#fff" opacity=".22" transform="rotate(-24,36,28)"/></svg>
+      <div class="svn">02</div>
+      <div class="svb">In-Person Dubai · Remote Worldwide</div>
+      <div class="svt">SOCIAL MEDIA</div>
+      <span class="svti">Management</span>
+      <p class="svd">Full-service management from strategy to execution. Dubai clients choose in-person filming or remote. Remote clients worldwide send footage — we handle everything else seamlessly.</p>
+      <ul class="svl">
+        <li>Content strategy & monthly planning</li>
+        <li>Filming (Dubai) or content direction (remote)</li>
+        <li>Professional editing & caption writing</li>
+        <li>Scheduled posting across all platforms</li>
+        <li>Community management & engagement</li>
+        <li>Monthly analytics & performance reporting</li>
+      </ul>
+      <a href="#enquire" class="scl">Enquire now</a>
+    </div>
+
+    <div class="sv rv d2">
+      <svg class="sv-ch" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sc3" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#c0c0c0"/><stop offset="100%" stop-color="#282828"/></radialGradient></defs><path d="M18,50 C18,24 33,4 50,4 C76,4 96,24 96,50 C96,76 76,96 50,96 C24,96 18,76 18,50Z" fill="url(#sc3)"/><ellipse cx="40" cy="27" rx="17" ry="7" fill="#fff" opacity=".22" transform="rotate(-20,40,27)"/></svg>
+      <div class="svn">03</div>
+      <div class="svb">Remote · Project-Based</div>
+      <div class="svt">BRAND &</div>
+      <span class="svti">Marketing</span>
+      <p class="svd">From first impression to lasting identity. Launching something new or levelling up an existing brand — we create the visual language that makes you impossible to ignore.</p>
+      <ul class="svl">
+        <li>Logo design & full brand kits</li>
+        <li>Rebranding & brand refresh</li>
+        <li>Website design & development</li>
+        <li>Instagram graphics & content templates</li>
+        <li>Photography & videography direction</li>
+        <li>Brand stationery & marketing collateral</li>
+      </ul>
+      <a href="#enquire" class="scl">Enquire now</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="aud">
+  <svg class="ach" viewBox="0 0 240 400" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="gau" cx="38%" cy="28%" r="65%"><stop offset="0%" stop-color="#e0e0e0"/><stop offset="55%" stop-color="#808080"/><stop offset="100%" stop-color="#1a1a1a"/></radialGradient></defs>
+    <path d="M120,18 C195,18 222,90 222,200 C222,310 195,382 120,382 C45,382 18,310 18,200 C18,90 45,18 120,18Z" fill="url(#gau)"/>
+    <ellipse cx="90" cy="75" rx="42" ry="17" fill="#fff" opacity=".2" transform="rotate(-24,90,75)"/>
+  </svg>
+  <div class="rv" style="position:relative;z-index:1">
+    <div class="sl" style="color:rgba(255,255,255,.5)">Who we work with</div>
+    <h2 class="st" style="color:#fff">BUILT FOR THE<br><span class="i" style="color:var(--sage-p)">ambitious</span></h2>
+  </div>
+  <div class="audg">
+    <div class="audc rv"><div class="audn">01</div><div class="audt">Personal Brands & Influencers</div><div class="audd">Creators and individuals building a recognisable name — across the UAE, Australia, UK, and beyond.</div></div>
+    <div class="audc rv d1"><div class="audn">02</div><div class="audt">Real Estate Professionals</div><div class="audd">Agents and developers who need a premium, consistent presence that builds authority and attracts high-value clients.</div></div>
+    <div class="audc rv d2"><div class="audn">03</div><div class="audt">Fitness & Wellness Coaches</div><div class="audd">Coaches and studios who understand their online presence is their most powerful sales tool — and want it treated that way.</div></div>
+    <div class="audc rv d3"><div class="audn">04</div><div class="audt">Medical & Professional Services</div><div class="audd">Doctors and specialists building credibility and attracting the right clientele through strategic positioning.</div></div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<div class="stmt">
+  <svg class="scl1" viewBox="0 0 260 480" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="gs1" cx="38%" cy="28%" r="65%"><stop offset="0%" stop-color="#d8d8d8"/><stop offset="50%" stop-color="#787878"/><stop offset="100%" stop-color="#141414"/></radialGradient></defs>
+    <path d="M130,18 C210,18 242,100 242,240 C242,380 210,462 130,462 C50,462 18,380 18,240 C18,100 50,18 130,18Z" fill="url(#gs1)"/>
+    <ellipse cx="98" cy="78" rx="45" ry="18" fill="#fff" opacity=".2" transform="rotate(-25,98,78)"/>
+    <path d="M70,155 Q130,132 192,155" stroke="#fff" stroke-width="1.5" fill="none" opacity=".14"/>
+  </svg>
+  <svg class="scr1" viewBox="0 0 260 480" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="gs2" cx="38%" cy="28%" r="65%"><stop offset="0%" stop-color="#d8d8d8"/><stop offset="50%" stop-color="#787878"/><stop offset="100%" stop-color="#141414"/></radialGradient></defs>
+    <path d="M130,18 C210,18 242,100 242,240 C242,380 210,462 130,462 C50,462 18,380 18,240 C18,100 50,18 130,18Z" fill="url(#gs2)"/>
+    <ellipse cx="98" cy="78" rx="45" ry="18" fill="#fff" opacity=".2" transform="rotate(-25,98,78)"/>
+  </svg>
+  <div class="stmtt rv">DOES YOUR<br>BRAND HAVE <span class="i">Soul?</span><br>IT SHOULD.</div>
+</div>
+
+<!-- PROCESS -->
+<section class="proc" id="process">
+  <div class="rv">
+    <div class="sl">How we work</div>
+    <h2 class="st">THE <span class="i">process</span><br>IS <span class="r">SIMPLE</span></h2>
+  </div>
+  <div class="ps">
+    <div class="psi rv"><div class="psl"></div><div class="psn">01</div><div class="pst2">Enquire</div><div class="psd">Fill in a short intake form — tell us about your brand, goals, and which service feels like the right fit.</div></div>
+    <div class="psi rv d1"><div class="psl"></div><div class="psn">02</div><div class="pst2">Discovery Call</div><div class="psd">We get on a call to understand your vision, your audience, and exactly where you want to take your brand.</div></div>
+    <div class="psi rv d2"><div class="psl"></div><div class="psn">03</div><div class="pst2">Strategy & Proposal</div><div class="psd">A tailored proposal — scope, approach, and investment — specific to your brand and objectives.</div></div>
+    <div class="psi rv d3"><div class="psl"></div><div class="psn">04</div><div class="pst2">Onboard & Execute</div><div class="psd">Onboarded within 48 hours. We get to work. You always know what's happening and why.</div></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="rv">
+    <div class="sl">Client work</div>
+    <h2 class="st">RESULTS THAT<br><span class="i">speak</span></h2>
+  </div>
+  <div class="wg">
+    <div class="wc rv">
+      <div class="wt">Social Media Management · Dubai</div>
+      <div class="wn">WYT CAFE</div>
+      <div class="wb">A newly opened café in Dubai Hills Mall — poor foot traffic, zero ad budget. We built a strategy anchored in compelling video and monthly interactive campaigns, converting online engagement into real-world visits.</div>
+      <div class="wr">2,000+</div>
+      <div class="wrl">Followers built organically — zero ad spend</div>
+    </div>
+    <div class="wc rv d1">
+      <div class="wt">E-Commerce & Social Strategy · Australia</div>
+      <div class="wn">LA MÈCHE</div>
+      <div class="wb">A luxury soy candle house needing an elevated e-commerce platform and a social strategy to match. We built the platform, refined the brand narrative, and drove exponential organic growth — landing them national press.</div>
+      <div class="wr">100K+</div>
+      <div class="wrl">Instagram followers & featured in Vogue</div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRE -->
+<section class="intake" id="enquire">
+  <div class="rv">
+    <div class="sl">Work with us</div>
+    <h2 class="st">LET'S BUILD<br>SOMETHING <span class="i">worth</span><br>TALKING ABOUT</h2>
+  </div>
+  <div class="ing">
+    <div class="rv">
+      <p class="ini">Fill in the form and we'll be in touch within 24 hours to book a discovery call. No hard sell — just a real conversation to see if we're the right fit.</p>
+      <div class="pl">
+        <div class="pi"><div class="pd"></div><div class="pt">Response within 24 hours, guaranteed</div></div>
+        <div class="pi"><div class="pd"></div><div class="pt">A tailored proposal — not a generic package</div></div>
+        <div class="pi"><div class="pd"></div><div class="pt">Available worldwide — UAE, AU, UK & beyond</div></div>
+        <div class="pi"><div class="pd"></div><div class="pt">No long-term lock-in until you're fully confident</div></div>
+      </div>
+      <div class="cd">
+        <p>Or reach us directly</p>
+        <a href="mailto:info@onesocialagency.com">info@onesocialagency.com</a>
+        <a href="tel:+971527926036">+971 52 792 6036</a>
+        <a href="https://www.onesocialagency.com" target="_blank">onesocialagency.com</a>
+      </div>
+    </div>
+    <div class="fb rv d1">
+      <div class="fbt">Enquiry Form</div>
+      <div id="fc">
+        <div class="frow">
+          <div class="fg"><label class="lbl" for="fn2">First Name</label><input class="fi" type="text" id="fn2" placeholder="Sarah"></div>
+          <div class="fg"><label class="lbl" for="ln2">Last Name</label><input class="fi" type="text" id="ln2" placeholder="Ahmed"></div>
+        </div>
+        <div class="fg"><label class="lbl" for="em2">Email</label><input class="fi" type="email" id="em2" placeholder="hello@yourbrand.com"></div>
+        <div class="fg"><label class="lbl" for="lo2">Where are you based?</label>
+          <select class="fse" id="lo2"><option value="" disabled selected>Select location</option><option>Dubai, UAE</option><option>Other UAE</option><option>Australia</option><option>United Kingdom</option><option>Other</option></select>
+        </div>
+        <div class="fg"><label class="lbl" for="sv2">Which service interests you?</label>
+          <select class="fse" id="sv2"><option value="" disabled selected>Select a service</option><option>Strategy & Consulting</option><option>Social Media Management</option><option>Brand & Marketing</option><option>Not sure yet — let's talk</option></select>
+        </div>
+        <div class="fg"><label class="lbl" for="br2">Tell us about your brand</label><textarea class="fta" id="br2" placeholder="What you do, where you're at, what you want to achieve..."></textarea></div>
+        <button class="fsub" onclick="doS()">Submit Enquiry →</button>
+        <p class="fnote">We'll be in touch within 24 hours to book your discovery call.</p>
+      </div>
+      <div class="succ" id="succ"><h3>THANK YOU.</h3><p>We'll be in touch within 24 hours to schedule your discovery call.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="flo">ONE<small>SOCIAL AGENCY</small></div>
+    <p class="ftag">Premium social media strategy, management, and brand services — for ambitious brands worldwide.</p>
+  </div>
+  <ul class="fli">
+    <li><a href="#services">Strategy & Consulting</a></li>
+    <li><a href="#services">Social Media Management</a></li>
+    <li><a href="#services">Brand & Marketing</a></li>
+    <li><a href="#work">Our Work</a></li>
+    <li><a href="#enquire">Work With Us</a></li>
+  </ul>
+  <div class="fco">
+    <a href="mailto:info@onesocialagency.com">info@onesocialagency.com</a><br>
+    <a href="tel:+971527926036">+971 52 792 6036</a><br>
+    <a href="https://www.onesocialagency.com" target="_blank">onesocialagency.com</a>
+  </div>
+</footer>
+<div class="fbot">
+  <p>© 2026 ONE Social Agency. All rights reserved.</p>
+  <div class="floc">DXB <span>·</span> SYD <span>·</span> LDN</div>
+</div>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a)})();
+document.querySelectorAll('a,button,.sv,.wc,.sb').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.5)';cur.style.background='var(--red-l)';ring.style.width='56px';ring.style.height='56px';ring.style.borderColor='rgba(192,57,43,.4)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';cur.style.background='var(--sage)';ring.style.width='32px';ring.style.height='32px';ring.style.borderColor='rgba(107,112,72,.5)'});
+});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',window.scrollY>80));
+const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+// video fallback
+const vid=document.getElementById('hvid');
+if(vid){vid.addEventListener('error',()=>{document.getElementById('hvw').style.display='none'});vid.addEventListener('loadeddata',()=>{document.getElementById('hfb').style.display='none'})}
+// chrome parallax
+window.addEventListener('scroll',()=>{const s=window.scrollY;document.querySelectorAll('.cb').forEach((b,i)=>{b.style.transform=`translateY(${s*(i?-.05:-.08)}px)`})});
+function doS(){
+  if(!document.getElementById('fn2').value||!document.getElementById('em2').value){alert('Please fill in your name and email.');return}
+  document.getElementById('fc').style.display='none';
+  document.getElementById('succ').classList.add('show');
+}
+</script>
+</body>
+</html>
